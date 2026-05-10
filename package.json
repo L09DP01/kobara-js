@@ -1,0 +1,33 @@
+{
+  "name": "kobara-js",
+  "version": "1.0.1",
+  "description": "SDK JavaScript/TypeScript officiel pour l'API Kobara",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/L09DP01/kobara-js.git"
+  },
+  "homepage": "https://kobara.app",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "kobara",
+    "moncash",
+    "haiti",
+    "payments",
+    "api"
+  ],
+  "author": "Kobara",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
