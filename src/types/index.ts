@@ -1,6 +1,6 @@
 export interface KobaraOptions {
   /**
-   * The secret API key (starts with kobara_sk_)
+   * The secret API key (starts with kbr_sk_)
    */
   apiKey: string;
   /**

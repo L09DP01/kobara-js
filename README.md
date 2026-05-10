@@ -16,7 +16,7 @@ Initialisez le client avec votre clé API secrète :
 import { KobaraClient } from 'kobara-js';
 
 const kobara = new KobaraClient({
-  apiKey: 'kobara_sk_votre_cle_secrete_ici'
+  apiKey: 'kbr_sk_votre_cle_secrete_ici'
 });
 ```
 
