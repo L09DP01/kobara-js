@@ -1,13 +1,13 @@
 import { KobaraOptions } from "./types";
 import { PaymentsResource } from "./resources/payments";
-import { PaymentLinksResource } from "./resources/payment-links"; // Refresh IDE cache
+import { WithdrawalsResource } from "./resources/withdrawals";
 
 export class KobaraClient {
   private readonly apiKey: string;
   private readonly baseUrl: string;
 
   public readonly payments: PaymentsResource;
-  public readonly paymentLinks: PaymentLinksResource;
+  public readonly withdrawals: WithdrawalsResource;
 
   constructor(options: KobaraOptions) {
     if (!options.apiKey) {
@@ -15,10 +15,10 @@ export class KobaraClient {
     }
     
     this.apiKey = options.apiKey;
-    this.baseUrl = (options.baseUrl || "https://kobara.app/api/v1").replace(/\/$/, "");
+    this.baseUrl = (options.baseUrl || "https://api.kobara.app/v1").replace(/\/$/, "");
 
     this.payments = new PaymentsResource(this);
-    this.paymentLinks = new PaymentLinksResource(this);
+    this.withdrawals = new WithdrawalsResource(this);
   }
 
   public async request<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {

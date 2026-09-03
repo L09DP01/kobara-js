@@ -1,66 +1,37 @@
 # Kobara JavaScript / TypeScript SDK
 
-Le SDK officiel pour interagir avec l'API Kobara depuis vos applications Node.js ou frontend.
-
-## Installation
+Client TypeScript serveur pour créer des paiements et des retraits Kobara. N'utilisez jamais une Secret API Key dans un navigateur ou une application mobile.
 
 ```bash
 npm install kobara-js
 ```
 
-## Configuration
+```ts
+import { KobaraClient } from "kobara-js";
 
-Initialisez le client avec votre clé API secrète :
-
-```javascript
-import { KobaraClient } from 'kobara-js';
-
-const kobara = new KobaraClient({
-  apiKey: 'kbr_sk_votre_cle_secrete_ici'
-});
-```
-
-## Utilisation
-
-### Créer un paiement MonCash
-
-```javascript
+const kobara = new KobaraClient({ apiKey: process.env.KOBARA_SECRET_KEY! });
 const payment = await kobara.payments.create({
   amount: 1500,
-  currency: 'HTG',
-  description: 'Achat sur ma boutique',
-  customer: {
-    name: 'Jean Dupont',
-    email: 'jean@example.com'
-  },
-  successUrl: 'https://maboutique.com/success',
-  errorUrl: 'https://maboutique.com/error'
+  currency: "HTG",
+  provider: "kobara",
+  success_url: "https://shop.example/success",
+  cancel_url: "https://shop.example/cancel",
+}, { idempotencyKey: "payment-1001" });
+
+console.log(payment.data.checkout_url);
+```
+
+Les paiements prennent en charge le checkout unifié, MonCash, NatCash, carte, PayPal, Apple Pay et Google Pay selon les activations du marchand. Les retraits API acceptent uniquement `moncash` et `natcash`.
+
+```ts
+await kobara.withdrawals.create({
+  amount: 1000,
+  method: "natcash",
+  account_currency: "HTG",
+  wallet: "50941234567",
 });
-
-console.log(payment.payment_url); // URL pour rediriger le client vers MonCash
 ```
 
-### Créer un lien de paiement
+L'URL par défaut est `https://api.kobara.app/v1`. La clé d'idempotence est générée automatiquement si elle est omise.
 
-```javascript
-const paymentLink = await kobara.paymentLinks.create({
-  title: 'Paiement pour service X',
-  amount: 5000,
-  currency: 'HTG'
-});
-
-console.log(paymentLink.url); // Le lien de paiement généré
-```
-
-### Lister les paiements
-
-```javascript
-const payments = await kobara.payments.list({ limit: 10 });
-console.log(payments.data);
-```
-
-## Build depuis les sources
-
-```bash
-npm run build
-```
+Documentation: https://docs.kobara.app/docs/javascript-sdk
